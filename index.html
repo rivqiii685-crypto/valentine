@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Website Valentine yang lucu dan romantis untuk merayakan cinta">
+    <title>Happy Valentine's Day 💖 - Hari Penuh Cinta</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <div class="loading-hearts">
+                <span class="loading-heart">💖</span>
+                <span class="loading-heart">💕</span>
+                <span class="loading-heart">💗</span>
+            </div>
+            <h2 class="loading-text">Loading Love...</h2>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+            <p class="loading-subtitle">Menyiapkan sesuatu yang spesial untukmu 💝</p>
+        </div>
+    </div>
+
+    <!-- Background Music -->
+    <audio id="bgMusic" loop>
+        <source src="./song/lagu.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <!-- Music Control Button -->
+    <button class="music-control" id="musicControl" title="Musik">
+        <span class="music-icon">🎵</span>
+        <span class="music-text">Putar Musik</span>
+    </button>
+
+    <!-- Floating Hearts Background -->
+    <div class="floating-hearts" id="floatingHearts"></div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <div class="heart-burst"></div>
+            <h1 class="hero-title animate-in">Happy Valentine's Day! 💖</h1>
+            <p class="hero-subtitle animate-in-delay">Hari penuh cinta dan kebahagiaan</p>
+            <div class="hero-hearts">
+                <span class="bounce-heart delay-1">💕</span>
+                <span class="bounce-heart delay-2">💗</span>
+                <span class="bounce-heart delay-3">💖</span>
+                <span class="bounce-heart delay-4">💝</span>
+            </div>
+            <button class="btn-primary pulse" onclick="scrollToLoveLetter()">
+                <span>Buka Surat Cinta</span>
+                <span class="btn-heart">💌</span>
+            </button>
+        </div>
+        <div class="scroll-indicator">
+            <div class="mouse">
+                <div class="wheel"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Love Counter Section -->
+    <section class="love-counter">
+        <div class="container">
+            <h2 class="section-title">Setiap Detik Bersamamu Berharga 💞</h2>
+            <div class="counter-grid">
+                <div class="counter-card">
+                    <div class="counter-icon">🌹</div>
+                    <div class="counter-number" id="daysCounter">0</div>
+                    <div class="counter-label">Hari</div>
+                </div>
+                <div class="counter-card">
+                    <div class="counter-icon">💝</div>
+                    <div class="counter-number" id="hoursCounter">0</div>
+                    <div class="counter-label">Jam</div>
+                </div>
+                <div class="counter-card">
+                    <div class="counter-icon">💖</div>
+                    <div class="counter-number" id="minutesCounter">0</div>
+                    <div class="counter-label">Menit</div>
+                </div>
+                <div class="counter-card">
+                    <div class="counter-icon">💕</div>
+                    <div class="counter-number" id="secondsCounter">0</div>
+                    <div class="counter-label">Detik</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Love Letter Section -->
+    <section class="love-letter" id="loveLetter">
+        <div class="container">
+            <h2 class="section-title">Surat Untuk Yang Terkasih 💌</h2>
+            <div class="envelope-wrapper">
+                <div class="envelope" id="envelope">
+                    <div class="envelope-flap"></div>
+                    <div class="envelope-body"></div>
+                    <div class="heart-seal">💖</div>
+                    <div class="letter" id="letter">
+                        <div class="letter-content">
+                            <h3>Untuk Cinta Hatiku,</h3>
+                            <p>Di hari Valentine yang spesial ini, aku ingin kamu tahu betapa berarti kamu bagiku.
+                                Setiap detik bersamamu adalah hadiah terindah yang pernah aku terima.</p>
+                            <p>Senyummu adalah matahari yang menerangi hariku. Tawamu adalah melodi terindah yang pernah
+                                aku dengar. Kehadiranmu membuat dunia menjadi tempat yang lebih indah.</p>
+                            <p>Terima kasih telah menjadi alasan di balik setiap senyumku, motivasi di balik setiap
+                                langkahku, dan cinta yang mengisi setiap detak jantungku.</p>
+                            <p class="letter-signature">Dengan cinta yang tulus, <br>💖 Selamanya Milikmu 💖</p>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn-envelope" id="openEnvelope">
+                    <span id="envelopeText">Buka Amplop</span> 💌
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Memory Gallery Section -->
+    <section class="memory-gallery">
+        <div class="container">
+            <h2 class="section-title">Kenangan Indah Kita 📸</h2>
+            <p class="section-subtitle">Setiap momen bersamamu adalah kenangan yang tak terlupakan</p>
+            <div class="gallery-grid">
+                <div class="gallery-card" data-memory="1">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="card-pattern"></div>
+                            <div class="card-decoration">
+                                <div class="corner-heart top-left">💕</div>
+                                <div class="corner-heart top-right">💕</div>
+                                <div class="corner-heart bottom-left">💕</div>
+                                <div class="corner-heart bottom-right">💕</div>
+                            </div>
+                            <div class="card-text">
+                                <span class="card-emoji">🌹</span>
+                                <h3>Pertemuan Pertama</h3>
+                                <p>Klik untuk membuka kenangan</p>
+                                <div class="card-date">📅 Hari yang spesial</div>
+                            </div>
+                        </div>
+                        <div class="card-back">
+                            <div class="card-image-wrapper">
+                                <img src="./poto/2.jpeg" alt="Kenangan 1" class="memory-img">
+                                <div class="image-overlay">
+                                    <button class="view-full-btn" onclick="openLightbox(0)">
+                                        <span>🔍</span> Lihat Lebih Besar
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="memory-caption">
+                                <h4>Awal Segalanya ✨</h4>
+                                <p>Hari dimana takdir mempertemukan kita...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-card" data-memory="2">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="card-pattern"></div>
+                            <div class="card-decoration">
+                                <div class="corner-heart top-left">💖</div>
+                                <div class="corner-heart top-right">💖</div>
+                                <div class="corner-heart bottom-left">💖</div>
+                                <div class="corner-heart bottom-right">💖</div>
+                            </div>
+                            <div class="card-text">
+                                <span class="card-emoji">💕</span>
+                                <h3>Momen Bahagia</h3>
+                                <p>Klik untuk membuka kenangan</p>
+                                <div class="card-date">📅 Penuh tawa</div>
+                            </div>
+                        </div>
+                        <div class="card-back">
+                            <div class="card-image-wrapper">
+                                <img src="./poto/pertama.jpg" alt="Kenangan 2" class="memory-img">
+                                <div class="image-overlay">
+                                    <button class="view-full-btn" onclick="openLightbox(1)">
+                                        <span>🔍</span> Lihat Lebih Besar
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="memory-caption">
+                                <h4>Kebahagiaan Bersama 💖</h4>
+                                <p>Tawa dan senyum yang tak pernah pudar...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-card" data-memory="3">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="card-pattern"></div>
+                            <div class="card-decoration">
+                                <div class="corner-heart top-left">💝</div>
+                                <div class="corner-heart top-right">💝</div>
+                                <div class="corner-heart bottom-left">💝</div>
+                                <div class="corner-heart bottom-right">💝</div>
+                            </div>
+                            <div class="card-text">
+                                <span class="card-emoji">🌟</span>
+                                <h3>Petualangan Kita</h3>
+                                <p>Klik untuk membuka kenangan</p>
+                                <div class="card-date">📅 Bersama selamanya</div>
+                            </div>
+                        </div>
+                        <div class="card-back">
+                            <div class="card-image-wrapper">
+                                <img src="./poto/3.jpeg" alt="Kenangan 3" class="memory-img">
+                                <div class="image-overlay">
+                                    <button class="view-full-btn" onclick="openLightbox(2)">
+                                        <span>🔍</span> Lihat Lebih Besar
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="memory-caption">
+                                <h4>Menjelajah Dunia 🗺️</h4>
+                                <p>Setiap perjalanan adalah cerita baru...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-card" data-memory="4">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="card-pattern"></div>
+                            <div class="card-decoration">
+                                <div class="corner-heart top-left">💞</div>
+                                <div class="corner-heart top-right">💞</div>
+                                <div class="corner-heart bottom-left">💞</div>
+                                <div class="corner-heart bottom-right">💞</div>
+                            </div>
+                            <div class="card-text">
+                                <span class="card-emoji">💝</span>
+                                <h3>Cinta Sejati</h3>
+                                <p>Klik untuk membuka kenangan</p>
+                                <div class="card-date">📅 Untuk selamanya</div>
+                            </div>
+                        </div>
+                        <div class="card-back">
+                            <div class="card-image-wrapper">
+                                <img src="./poto/WhatsApp Image 2026-02-13 at 21.09.07.jpeg" alt="Kenangan 4"
+                                    class="memory-img">
+                                <div class="image-overlay">
+                                    <button class="view-full-btn" onclick="openLightbox(3)">
+                                        <span>🔍</span> Lihat Lebih Besar
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="memory-caption">
+                                <h4>Selamanya Bersamamu 💞</h4>
+                                <p>Cinta yang tak akan pernah padam...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox-modal" id="lightboxModal">
+        <div class="lightbox-overlay" onclick="closeLightbox()"></div>
+        <div class="lightbox-content">
+            <button class="lightbox-close" onclick="closeLightbox()">
+                <span>✕</span>
+            </button>
+            <button class="lightbox-nav lightbox-prev" onclick="navigateLightbox(-1)">
+                <span>‹</span>
+            </button>
+            <button class="lightbox-nav lightbox-next" onclick="navigateLightbox(1)">
+                <span>›</span>
+            </button>
+            <div class="lightbox-image-container">
+                <img src="" alt="Memory" id="lightboxImage">
+                <div class="lightbox-caption" id="lightboxCaption"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Love Quiz Section -->
+    <section class="love-quiz">
+        <div class="container">
+            <h2 class="section-title">Pertanyaan Cinta 💭</h2>
+            <div class="quiz-card">
+                <div class="quiz-question" id="quizQuestion">
+                    Apa yang membuatmu jatuh cinta padaku?
+                </div>
+                <div class="quiz-options">
+                    <button class="quiz-btn" onclick="showAnswer('smile')">
+                        <span class="quiz-emoji">😊</span>
+                        Senyumanmu
+                    </button>
+                    <button class="quiz-btn" onclick="showAnswer('personality')">
+                        <span class="quiz-emoji">✨</span>
+                        Kepribadianmu
+                    </button>
+                    <button class="quiz-btn" onclick="showAnswer('everything')">
+                        <span class="quiz-emoji">💖</span>
+                        Semuanya!
+                    </button>
+                    <button class="quiz-btn" onclick="showAnswer('heart')">
+                        <span class="quiz-emoji">💕</span>
+                        Hatimu yang tulus
+                    </button>
+                </div>
+                <div class="quiz-result" id="quizResult"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Hearts Section -->
+    <section class="interactive-hearts">
+        <div class="container">
+            <h2 class="section-title">Kirim Cinta 💖</h2>
+            <p class="section-subtitle">Klik di mana saja untuk membuat hati-hati cinta!</p>
+            <div class="hearts-canvas" id="heartsCanvas"></div>
+            <div class="hearts-counter">
+                <span class="counter-text">Cinta yang terkirim:</span>
+                <span class="hearts-count" id="heartsCount">0</span>
+                <span class="hearts-emoji">💕</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Love Messages Section -->
+    <section class="love-messages">
+        <div class="container">
+            <h2 class="section-title">Pesan-Pesan Cinta 💬</h2>
+            <div class="messages-container">
+                <div class="message-bubble left">
+                    <p>Kamu tahu nggak? Setiap kali aku melihatmu, hatiku selalu berdebar 💓</p>
+                    <span class="message-time">Setiap saat</span>
+                </div>
+                <div class="message-bubble right">
+                    <p>Aku juga! Kamu selalu bikin hariku jadi lebih cerah ☀️</p>
+                    <span class="message-time">Selalu</span>
+                </div>
+                <div class="message-bubble left">
+                    <p>Terima kasih sudah menjadi bagian terbaik dari hidupku 🌹</p>
+                    <span class="message-time">Dengan sepenuh hati</span>
+                </div>
+                <div class="message-bubble right">
+                    <p>Dan terima kasih kamu sudah membuat dunia ini lebih indah 🌈</p>
+                    <span class="message-time">Selamanya</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-hearts">
+            <span>💖</span><span>💕</span><span>💗</span><span>💝</span><span>💞</span>
+        </div>
+        <p class="footer-text">
+            Made with <span class="beating-heart">❤️</span> for Valentine's Day 2026
+        </p>
+        <p class="footer-quote">"Cinta bukan tentang seberapa lama kita bersama, tapi seberapa dalam kita peduli"</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
